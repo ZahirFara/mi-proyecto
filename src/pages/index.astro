@@ -1,17 +1,45 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Catálogo">
+  <header>
+    <h1>Catálogo de Películas</h1>
+  </header>
+
+  <main>
+    <section>
+      <h2>Películas</h2>
+      <input type="text" id="buscador" placeholder="Buscar..." />
+
+      <div id="peliculas">
+        <p class="card">Interstellar</p>
+        <p class="card">Batman</p>
+        <p class="card">Avatar</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sobre</h2>
+      <p>Proyecto simple hecho con Astro.</p>
+    </section>
+  </main>
+
+  <script>
+    const input = document.getElementById("buscador");
+    const cards = document.querySelectorAll(".card");
+
+    input.addEventListener("input", () => {
+      const texto = input.value.toLowerCase();
+
+      cards.forEach(card => {
+        if (card.textContent.toLowerCase().includes(texto)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+  </script>
+</Layout>
